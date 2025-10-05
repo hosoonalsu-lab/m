@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Consult - عرض استثماري (Pitch Deck)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow: hidden; /* Prevent scrolling */
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            visibility: hidden;
+            background-color: #f8f9fa; /* Light background for all slides */
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .text-primary { color: #0d3d56; }
+        .text-secondary { color: #5a7d8c; }
+        .bg-accent { background-color: #17c3b2; }
+        .border-accent { border-color: #17c3b2; }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0; /* Changed from left to right for RTL */
+            height: 5px;
+            background-color: #17c3b2;
+            width: 0%;
+            transition: width 0.3s ease-out;
+            z-index: 100;
+        }
+        
+        /* Decorative Shape */
+        .deco-shape {
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #17c3b2, #0d3d56);
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .deco-shape-top {
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border: 20px solid #17c3b2;
+            border-radius: 50%;
+            opacity: 0.1;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div id="presentation-container" class="relative w-full h-screen shadow-2xl">
+        <!-- Slide 1: Title -->
+        <div id="slide1" class="slide active flex items-center justify-center p-8">
+            <div class="deco-shape"></div>
+            <div class="text-center z-10">
+                <h1 class="text-6xl md:text-8xl font-extrabold text-primary mb-4">Matrix Consult</h1>
+                <p class="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-blue-800">منصة الامتثال الذكية للشركات</p>
+                <p class="text-lg text-secondary mt-6">عرض تقديمي للمستثمرين</p>
+            </div>
+            <div class="deco-shape-top"></div>
+        </div>
+
+        <!-- Slide 2: The Problem -->
+        <div id="slide2" class="slide flex flex-col items-center justify-center p-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-16 z-10 text-center">المشكلة: عالم الامتثال معقد ومكلف</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl z-10">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg transform hover:shadow-xl hover:-translate-y-2 transition-all"><h3 class="text-xl font-bold text-primary mb-2">تشريعات متغيرة</h3><p class="text-secondary">صعوبة متابعة القوانين والأنظمة دائمة التحديث.</p></div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg transform hover:shadow-xl hover:-translate-y-2 transition-all"><h3 class="text-xl font-bold text-primary mb-2">مخاطر الغرامات</h3><p class="text-secondary">عدم الامتثال يعرّض الشركات لمخاطر مالية وقانونية.</p></div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg transform hover:shadow-xl hover:-translate-y-2 transition-all"><h3 class="text-xl font-bold text-primary mb-2">تكاليف باهظة</h3><p class="text-secondary">توظيف فرق قانونية أو استشاريين خارجيين مكلف للغاية.</p></div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-lg transform hover:shadow-xl hover:-translate-y-2 transition-all"><h3 class="text-xl font-bold text-primary mb-2">عمليات يدوية</h3><p class="text-secondary">الاعتماد على المتابعة اليدوية يزيد من احتمالية الخطأ.</p></div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: The Solution -->
+        <div id="slide3" class="slide flex flex-col items-center justify-center p-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-4">الحل: منصة Matrix Consult</h2>
+            <p class="text-xl text-secondary mb-12 max-w-3xl text-center">نقدم منصة تقنية متكاملة (SaaS) لأتمتة ومراقبة وإدارة جميع متطلبات الامتثال والحوكمة بكفاءة وسهولة.</p>
+             <div class="w-full max-w-6xl grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white rounded-xl p-8 shadow-lg border-t-4 border-accent"><h3 class="text-2xl font-bold text-primary mb-3">أتمتة</h3><p class="text-secondary">متابعة آلية للمتطلبات وتنبيهات استباقية.</p></div>
+                <div class="bg-white rounded-xl p-8 shadow-lg border-t-4 border-blue-800"><h3 class="text-2xl font-bold text-primary mb-3">تحليل</h3><p class="text-secondary">تقارير ذكية لقياس الأداء وتحديد المخاطر.</p></div>
+                <div class="bg-white rounded-xl p-8 shadow-lg border-t-4 border-gray-400"><h3 class="text-2xl font-bold text-primary mb-3">خبرة</h3><p class="text-secondary">وصول مباشر لشبكة من الخبراء عند الحاجة.</p></div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Market Opportunity -->
+        <div id="slide4" class="slide flex flex-col items-center justify-center p-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-6">حجم السوق والفرصة</h2>
+            <p class="text-xl text-secondary mb-10">نستهدف سوق الامتثال والحوكمة السعودي، وهو سوق ضخم وسريع النمو.</p>
+            <div class="bg-white rounded-2xl p-12 shadow-2xl ring-4 ring-teal-500/20">
+                <p class="text-2xl text-secondary">من المتوقع أن يصل حجم السوق إلى</p>
+                <p class="text-7xl md:text-8xl font-extrabold my-4 text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-blue-800">1.2 مليار دولار</p>
+                <p class="text-2xl text-secondary">بحلول عام 2033</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Business Model -->
+        <div id="slide5" class="slide flex flex-col items-center justify-center p-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-16 z-10">نموذج العمل (Business Model)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-7xl z-10">
+                 <div class="bg-white rounded-lg p-6 text-center shadow-md"><h3 class="text-xl font-bold text-primary mb-2">اشتراكات متكررة</h3><p class="text-secondary">باقات شهرية/سنوية تضمن إيرادات مستدامة (SaaS).</p></div>
+                <div class="bg-white rounded-lg p-6 text-center shadow-md"><h3 class="text-xl font-bold text-primary mb-2">خدمات استشارية</h3><p class="text-secondary">خدمات متخصصة (قانونية وتقنية) عند الطلب.</p></div>
+                <div class="bg-white rounded-lg p-6 text-center shadow-md"><h3 class="text-xl font-bold text-primary mb-2">التدريب والتأهيل</h3><p class="text-secondary">ورش عمل للشركات لرفع وعي الامتثال.</p></div>
+                <div class="bg-white rounded-lg p-6 text-center shadow-md"><h3 class="text-xl font-bold text-primary mb-2">شراكات استراتيجية</h3><p class="text-secondary">مشاركة الإيرادات مع مكاتب المحاماة والاستشارات.</p></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Financial Projections -->
+        <div id="slide6" class="slide flex flex-col items-center justify-center p-8 text-center">
+             <h2 class="text-4xl md:text-5xl font-bold text-primary mb-16">التوقعات المالية الرئيسية</h2>
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 w-full max-w-7xl">
+                <div class="bg-white rounded-2xl p-8 shadow-xl"><h3 class="text-2xl font-bold text-secondary mb-2">التكاليف السنوية</h3><p class="text-5xl font-extrabold text-blue-800 font-mono">~١.٢٥م ريال</p></div>
+                <div class="bg-white rounded-2xl p-8 shadow-xl"><h3 class="text-2xl font-bold text-secondary mb-2">سعر الاشتراك</h3><p class="text-5xl font-extrabold text-blue-800 font-mono">٥٠ ألف ريال</p></div>
+                <div class="bg-accent text-white rounded-2xl p-8 shadow-2xl ring-4 ring-white/50"><h3 class="text-2xl font-bold mb-2">نقطة التعادل</h3><p class="text-6xl font-extrabold font-mono">~٢٥ عميل</p></div>
+             </div>
+        </div>
+
+        <!-- Slide 7: Why Invest? -->
+        <div id="slide7" class="slide flex flex-col items-center justify-center p-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-12">لماذا الاستثمار في Matrix Consult الآن؟</h2>
+            <div class="w-full max-w-4xl space-y-6">
+                <div class="bg-white rounded-xl p-5 shadow-md flex items-center gap-5"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-accent text-white text-2xl font-bold flex items-center justify-center">1</div><div><h3 class="text-xl font-bold text-primary">نموذج إيرادات مستدامة</h3><p class="text-secondary">إيرادات متكررة تضمن الاستقرار المالي والنمو المتوقع.</p></div></div>
+                <div class="bg-white rounded-xl p-5 shadow-md flex items-center gap-5"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-accent text-white text-2xl font-bold flex items-center justify-center">2</div><div><h3 class="text-xl font-bold text-primary">سوق ضخم وواعد</h3><p class="text-secondary">قطاع الامتثال في السعودية في بداية نموه، والمجال مفتوح للرواد.</p></div></div>
+                <div class="bg-white rounded-xl p-5 shadow-md flex items-center gap-5"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-accent text-white text-2xl font-bold flex items-center justify-center">3</div><div><h3 class="text-xl font-bold text-primary">نقطة تعادل منخفضة</h3><p class="text-secondary">تحقيق الربحية سريع، مما يقلل المخاطر الاستثمارية بشكل كبير.</p></div></div>
+                <div class="bg-white rounded-xl p-5 shadow-md flex items-center gap-5"><div class="flex-shrink-0 w-12 h-12 rounded-full bg-accent text-white text-2xl font-bold flex items-center justify-center">4</div><div><h3 class="text-xl font-bold text-primary">قابلية عالية للتوسع</h3><p class="text-secondary">بنية تقنية تسمح بالتوسع خليجيًا وإقليميًا بتكاليف محدودة.</p></div></div>
+            </div>
+        </div>
+
+        <!-- Slide 8: The Team -->
+        <div id="slide8" class="slide flex flex-col items-center justify-center p-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-16">تعرّف على فريقنا</h2>
+            <div class="flex flex-wrap items-start justify-center gap-x-10 gap-y-12 w-full max-w-7xl">
+                
+                <!-- Team Member: Wateen -->
+                <div class="w-60 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <img class="w-36 h-36 rounded-full object-cover ring-4 ring-white shadow-lg mx-auto mb-4" src="https://placehold.co/144x144/17c3b2/FFFFFF?text=W" alt="صورة وتين السفياني">
+                    <h3 class="text-xl font-bold text-primary">وتين السفياني</h3>
+                    <p class="text-secondary mt-1">المؤسس والرئيس التنفيذي</p>
+                </div>
+
+                <!-- Team Member: Rana -->
+                <div class="w-60 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <img class="w-36 h-36 rounded-full object-cover ring-4 ring-white shadow-lg mx-auto mb-4" src="https://placehold.co/144x144/0d3d56/FFFFFF?text=R" alt="صورة رنا الحربي">
+                    <h3 class="text-xl font-bold text-primary">رنا الحربي</h3>
+                    <p class="text-secondary mt-1">الرئيس التقني</p>
+                </div>
+
+                <!-- Team Member: Mohammed -->
+                <div class="w-60 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <img class="w-36 h-36 rounded-full object-cover ring-4 ring-white shadow-lg mx-auto mb-4" src="https://placehold.co/144x144/17c3b2/FFFFFF?text=M" alt="صورة محمد الدعجاني">
+                    <h3 class="text-xl font-bold text-primary">محمد الدعجاني</h3>
+                    <p class="text-secondary mt-1">مدير المنتج</p>
+                </div>
+
+                <!-- Team Member: Abdulrahman -->
+                <div class="w-60 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <img class="w-36 h-36 rounded-full object-cover ring-4 ring-white shadow-lg mx-auto mb-4" src="https://placehold.co/144x144/0d3d56/FFFFFF?text=A" alt="صورة عبدالرحمن الدخيل">
+                    <h3 class="text-xl font-bold text-primary">عبدالرحمن الدخيل</h3>
+                    <p class="text-secondary mt-1">المستشار القانوني الرئيسي</p>
+                </div>
+
+                <!-- Team Member: Sarah -->
+                <div class="w-60 text-center transform hover:-translate-y-2 transition-transform duration-300">
+                    <img class="w-36 h-36 rounded-full object-cover ring-4 ring-white shadow-lg mx-auto mb-4" src="https://placehold.co/144x144/17c3b2/FFFFFF?text=S" alt="صورة سارة المشعلي">
+                    <h3 class="text-xl font-bold text-primary">سارة المشعلي</h3>
+                    <p class="text-secondary mt-1">مديرة التسويق</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: The Ask -->
+        <div id="slide9" class="slide flex flex-col items-center justify-center p-8 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-primary mb-10">الاستثمار المطلوب</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12 w-full max-w-6xl">
+                <div class="w-full md:w-1/2">
+                    <p class="text-2xl text-secondary">نبحث عن استثمار بقيمة</p>
+                    <p class="text-7xl font-extrabold my-4 text-transparent bg-clip-text bg-gradient-to-r from-teal-500 to-blue-800">٢ مليون ريال</p>
+                    <p class="text-2xl text-secondary">لتحقيق أهدافنا للـ 18 شهرًا القادمة.</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-white rounded-xl p-8 shadow-xl">
+                    <h3 class="text-2xl font-bold text-primary mb-6 text-right">تخصيص الاستثمار:</h3>
+                    <ul class="space-y-4 text-lg text-right">
+                        <li class="flex items-center"><span class="flex-1 text-secondary">تطوير المنتج وإضافة مزايا جديدة</span><span class="font-bold text-primary font-mono ml-4">40%</span><div class="w-3 h-3 rounded-full bg-accent ml-3"></div></li>
+                        <li class="flex items-center"><span class="flex-1 text-secondary">التسويق والمبيعات</span><span class="font-bold text-primary font-mono ml-4">35%</span><div class="w-3 h-3 rounded-full bg-blue-800 ml-3"></div></li>
+                        <li class="flex items-center"><span class="flex-1 text-secondary">العمليات والتوسع الجغرافي</span><span class="font-bold text-primary font-mono ml-4">25%</span><div class="w-3 h-3 rounded-full bg-gray-400 ml-3"></div></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 10: Thank You -->
+        <div id="slide10" class="slide flex items-center justify-center p-8 bg-gradient-to-br from-blue-900 to-teal-700 text-white">
+            <div class="text-center z-10">
+                <h2 class="text-6xl font-extrabold mb-6">شكرًا لكم</h2>
+                <p class="text-3xl opacity-80">مستعدون لبدء هذه الشراكة الناجحة</p>
+                <p class="text-xl opacity-80 mt-8 font-mono tracking-wider">contact@matrixconsult.sa</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-4 z-50 bg-white shadow-lg rounded-full p-2">
+        <button id="prevBtn" class="w-10 h-10 rounded-full flex items-center justify-center text-primary bg-gray-200 hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="slide-indicator" class="text-sm font-mono text-secondary">1 / 10</div>
+        <button id="nextBtn" class="w-10 h-10 rounded-full flex items-center justify-center text-primary bg-gray-200 hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideIndicator = document.getElementById('slide-indicator');
+            const progressBar = document.getElementById('progressBar');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                slideIndicator.textContent = `${index + 1} / ${totalSlides}`;
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+
+                const progress = ((index) / (totalSlides - 1)) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' && !nextBtn.disabled) {
+                    nextBtn.click();
+                } else if (e.key === 'ArrowLeft' && !prevBtn.disabled) {
+                    prevBtn.click();
+                }
+            });
+
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
+
+
